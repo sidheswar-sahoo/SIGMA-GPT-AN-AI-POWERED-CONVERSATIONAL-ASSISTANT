@@ -329,6 +329,6 @@ Base URL: `http://localhost:8080/api`
 
 **Sidheswar**
 
-Built with ♥ as an AI-powered conversational assistant project.
+Built as an AI-powered conversational assistant project.
 
 If you find this project useful, consider giving it a ⭐ on GitHub!
