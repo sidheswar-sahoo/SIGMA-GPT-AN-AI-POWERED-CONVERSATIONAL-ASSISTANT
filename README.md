@@ -237,18 +237,7 @@ MONGODB_URI=your_mongodb_atlas_connection_string_here
 
 RAG retrieval needs an Atlas Vector Search index on the `documents` collection. In Atlas, go to **Database → your cluster → Search & Vector Search → Create Index → Vector Search (JSON editor)**, and use:
 
-```json
-{
-  "fields": [
-    {
-      "type": "vector",
-      "path": "embedding",
-      "numDimensions": 3072,
-      "similarity": "cosine"
-    }
-  ]
-}
-```
+![Vector index JSON](images/vector-index.png)
 
 - **Index name:** `vector_index` (must match the name used in `services/retriever.js`)
 - **Dimensions:** `3072` is the default output size of `gemini-embedding-001`. If you change the embedding configuration, update this value to match.
@@ -270,18 +259,7 @@ Base URL: `http://localhost:8080/api`
 
 **`POST /chat`**
 
-```json
-// Request
-{ "threadId": "uuid-string", "message": "Summarize the uploaded report" }
-
-// Response
-{
-  "reply": "The report states that...",
-  "sources": [
-    { "filename": "report.pdf", "score": 0.87 }
-  ]
-}
-```
+![POST /chat request and response](images/chat-request-response.png)
 
 ### Documents
 
@@ -291,15 +269,7 @@ Base URL: `http://localhost:8080/api`
 
 **`POST /documents/upload`**
 
-```json
-// Response (201)
-{
-  "message": "PDF uploaded and processed successfully",
-  "filename": "report.pdf",
-  "chunks": 42,
-  "documentIds": ["..."]
-}
-```
+![Upload response (201)](images/upload-response.png)
 
 ---
 
@@ -330,5 +300,4 @@ Base URL: `http://localhost:8080/api`
 **Sidheswar**
 
 Built as an AI-powered conversational assistant project.
-
 If you find this project useful, consider giving it a ⭐ on GitHub!
