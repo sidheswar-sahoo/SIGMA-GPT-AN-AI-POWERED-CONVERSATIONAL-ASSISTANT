@@ -57,12 +57,12 @@ Chat with Google Gemini, or upload your own PDFs and ask questions grounded in t
 
 ```mermaid
 flowchart LR
-    U([👤 User]) --> FE["⚛️ React Frontend<br/>(Vite)"]
-    FE -- "REST / JSON" --> BE["🟢 Express Backend<br/>(Node.js · :8080)"]
+    U([👤 User]) --> FE[" React Frontend<br/>(Vite)"]
+    FE -- "REST / JSON" --> BE["Express Backend<br/>(Node.js · :8080)"]
 
-    BE -- "Threads & messages" --> DB[("🍃 MongoDB Atlas")]
+    BE -- "Threads & messages" --> DB[(" MongoDB Atlas")]
     BE -- "Chunks + embeddings<br/>$vectorSearch" --> DB
-    BE -- "Embeddings &<br/>text generation" --> GEM["✨ Google Gemini API"]
+    BE -- "Embeddings &<br/>text generation" --> GEM[" Google Gemini API"]
 ```
 
 ### 2. Document Ingestion Workflow (PDF Upload)
@@ -72,12 +72,12 @@ flowchart TD
     A([📎 User uploads a PDF]) --> B["POST /api/documents/upload<br/>(Multer: PDF only)"]
     B --> C["Extract text<br/>(pdf-parse)"]
     C --> D{Text found?}
-    D -- No --> E["❌ 400 error<br/>delete temp file"]
+    D -- No --> E[" 400 error<br/>delete temp file"]
     D -- Yes --> F["Split into chunks<br/>(1000 chars, 200 overlap)"]
     F --> G["Generate embedding per chunk<br/>(gemini-embedding-001)"]
     G --> H[("Save chunk + embedding + metadata<br/>in MongoDB 'documents'")]
     H --> I["🗑️ Delete temp PDF"]
-    I --> J(["✅ 201 Created<br/>filename + chunk count"])
+    I --> J(["201 Created<br/>filename + chunk count"])
 ```
 
 ### 3. Chat / RAG Query Workflow
@@ -133,7 +133,7 @@ sequenceDiagram
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 sigmaGPT/
@@ -215,7 +215,7 @@ The app runs on **http://localhost:5173** (Vite's default).
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 Create `BACKEND/.env`:
 
@@ -233,7 +233,7 @@ MONGODB_URI=your_mongodb_atlas_connection_string_here
 
 ---
 
-## 🧠 MongoDB Vector Index Setup
+## MongoDB Vector Index Setup
 
 RAG retrieval needs an Atlas Vector Search index on the `documents` collection. In Atlas, go to **Database → your cluster → Search & Vector Search → Create Index → Vector Search (JSON editor)**, and use:
 
@@ -255,7 +255,7 @@ RAG retrieval needs an Atlas Vector Search index on the `documents` collection. 
 
 ---
 
-## 📡 API Reference
+##  API Reference
 
 Base URL: `http://localhost:8080/api`
 
@@ -303,7 +303,7 @@ Base URL: `http://localhost:8080/api`
 
 ---
 
-## 📖 How RAG Works Here
+##  How RAG Works Here
 
 1. **Ingest:** an uploaded PDF is parsed to text and split into ~1000-character chunks with a 200-character overlap, so context isn't lost at chunk boundaries.
 2. **Embed:** each chunk is converted into a vector with `gemini-embedding-001` and stored in MongoDB next to its text and metadata.
@@ -313,7 +313,7 @@ Base URL: `http://localhost:8080/api`
 
 ---
 
-## 🗺 Roadmap
+##  Roadmap
 
 - [ ] Pass previous messages to the model for true multi-turn memory
 - [ ] Link uploaded documents to specific users or threads
