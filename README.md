@@ -27,7 +27,7 @@ Chat with Google Gemini, or upload your own PDFs and ask questions grounded in t
 
 ---
 
-## ✨ Features
+## Features
 
 - **Conversational chat** powered by Google Gemini
 -  **PDF upload & question answering** using a RAG pipeline
@@ -40,7 +40,7 @@ Chat with Google Gemini, or upload your own PDFs and ask questions grounded in t
 
 ---
 
-## 🛠 Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -98,7 +98,7 @@ flowchart TD
     I --> J["Attach sources<br/>(filename + score)"]
     G --> K
     J --> K["Save assistant message<br/>to thread in MongoDB"]
-    K --> L(["📨 Return { reply, sources }"])
+    K --> L([" Return { reply, sources }"])
 
     D -. "RAG error" .-> M["Fallback: plain Gemini response"]
     E -. "RAG error" .-> M
@@ -211,7 +211,7 @@ npm install
 npm run dev
 ```
 
-The app runs on **http://localhost:5173** (Vite's default).
+The app runs on **http://localhost:5173**.
 
 ---
 
@@ -229,7 +229,7 @@ MONGODB_URI=your_mongodb_atlas_connection_string_here
 | `GEMINI_API_KEY` | API key from Google AI Studio |
 | `MONGODB_URI` | MongoDB Atlas connection string |
 
-> ⚠️ **Never commit your `.env` file.** Make sure it is listed in `.gitignore`.
+>  **`.env` file must not be commited.** Always make sure it is listed in `.gitignore`.
 
 ---
 
@@ -325,7 +325,7 @@ Base URL: `http://localhost:8080/api`
 
 ---
 
-## 👨‍💻 Author
+##  Author
 
 **Sidheswar**
 
