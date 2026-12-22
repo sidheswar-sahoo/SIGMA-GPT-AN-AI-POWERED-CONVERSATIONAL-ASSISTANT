@@ -55,15 +55,7 @@ Chat with Google Gemini, or upload your own PDFs and ask questions grounded in t
 
 ### 1. High-Level Architecture
 
-```mermaid
-flowchart LR
-    U([👤 User]) --> FE[" React Frontend<br/>(Vite)"]
-    FE -- "REST / JSON" --> BE["Express Backend<br/>(Node.js · :8080)"]
-
-    BE -- "Threads & messages" --> DB[(" MongoDB Atlas")]
-    BE -- "Chunks + embeddings<br/>$vectorSearch" --> DB
-    BE -- "Embeddings &<br/>text generation" --> GEM[" Google Gemini API"]
-```
+![SigmaGPT high-level architecture](screenshots/high-level-architecture.webp)
 
 ### 2. Document Ingestion Workflow (PDF Upload)
 
@@ -237,18 +229,7 @@ MONGODB_URI=your_mongodb_atlas_connection_string_here
 
 RAG retrieval needs an Atlas Vector Search index on the `documents` collection. In Atlas, go to **Database → your cluster → Search & Vector Search → Create Index → Vector Search (JSON editor)**, and use:
 
-```json
-{
-  "fields": [
-    {
-      "type": "vector",
-      "path": "embedding",
-      "numDimensions": 3072,
-      "similarity": "cosine"
-    }
-  ]
-}
-```
+![MongoDB Atlas Vector Search index configuration](screenshots/vector-search-index.webp)
 
 - **Index name:** `vector_index` (must match the name used in `services/retriever.js`)
 - **Dimensions:** `3072` is the default output size of `gemini-embedding-001`. If you change the embedding configuration, update this value to match.
@@ -270,18 +251,7 @@ Base URL: `http://localhost:8080/api`
 
 **`POST /chat`**
 
-```json
-// Request
-{ "threadId": "uuid-string", "message": "Summarize the uploaded report" }
-
-// Response
-{
-  "reply": "The report states that...",
-  "sources": [
-    { "filename": "report.pdf", "score": 0.87 }
-  ]
-}
-```
+![Chat API request and response example](screenshots/chat-api-request-response.webp)
 
 ### Documents
 
@@ -291,15 +261,7 @@ Base URL: `http://localhost:8080/api`
 
 **`POST /documents/upload`**
 
-```json
-// Response (201)
-{
-  "message": "PDF uploaded and processed successfully",
-  "filename": "report.pdf",
-  "chunks": 42,
-  "documentIds": ["..."]
-}
-```
+![PDF upload API response example](screenshots/pdf-upload-response.webp)
 
 ---
 
@@ -328,5 +290,3 @@ Base URL: `http://localhost:8080/api`
 ##  Author
 
 **Sidheswar**
-
-Built as an AI-powered conversational assistant project.
