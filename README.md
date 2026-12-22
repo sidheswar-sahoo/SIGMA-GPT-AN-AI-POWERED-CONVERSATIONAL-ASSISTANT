@@ -100,28 +100,7 @@ flowchart TD
 
 ### 4. Request Sequence
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User
-    participant FE as React Frontend
-    participant API as Express API
-    participant DB as MongoDB Atlas
-    participant G as Gemini API
-
-    User->>FE: Type a question
-    FE->>API: POST /api/chat {threadId, message}
-    API->>DB: Find or create thread, save user message
-    API->>G: Embed question
-    G-->>API: Query vector
-    API->>DB: $vectorSearch (top 5 chunks)
-    DB-->>API: Relevant chunks + scores
-    API->>G: Prompt (context + question)
-    G-->>API: Generated answer
-    API->>DB: Save assistant message
-    API-->>FE: { reply, sources }
-    FE-->>User: Render markdown reply with typing effect
-```
+![SigmaGPT Request Sequence Diagram](screenshots/sequence-diagram.png)
 
 ---
 
